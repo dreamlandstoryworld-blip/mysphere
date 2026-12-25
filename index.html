@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="MySphere - your personal daily tracker and nearby places assistant.">
+<title>MySphere – Your World, Your Life</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://unpkg.com">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+<div id="splash" class="splash">
+  <div class="brand-mark">◎</div><h1>MySphere</h1>
+  <p>Your World, Your Life, Your Tracker</p>
+  <div class="loader"></div>
+</div>
+<header class="topbar">
+  <button class="icon-btn" id="menuBtn" aria-label="Open menu">☰</button>
+  <div class="brand"><span class="brand-mark small">◎</span><div><b>MySphere</b><small>Your world, your life</small></div></div>
+  <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">☼</button>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <div class="side-title">MY SPHERE</div>
+  <button class="nav active" data-page="home">⌂ <span>Dashboard</span></button>
+  <button class="nav" data-page="tea">☕ <span>Tea Tracker</span></button>
+  <button class="nav" data-page="water">💧 <span>Water Tracker</span></button>
+  <button class="nav" data-page="sleep">☾ <span>Sleep Tracker</span></button>
+  <button class="nav" data-page="map">📍 <span>Live Map</span></button>
+  <button class="nav" data-page="nearby">🔔 <span>Nearby Alerts</span></button>
+  <button class="nav" data-page="places">📌 <span>My Saved Places</span></button>
+  <button class="nav" data-page="friends">👥 <span>Friends Distance</span></button>
+  <button class="nav" data-page="travel">🚗 <span>Travel Tracker</span></button>
+  <button class="nav" data-page="reports">▥ <span>Daily Reports</span></button>
+  <button class="nav" data-page="history">◷ <span>History</span></button>
+  <button class="nav" data-page="settings">⚙ <span>Settings & Privacy</span></button>
+  <div class="side-note">Your entries are saved on this device.</div>
+</aside>
+<main class="main">
+  <section class="ad-slot" aria-label="Advertisement"><span>Advertisement</span><small>Ad space — connect your approved AdSense unit here</small></section>
+  <section id="page-home" class="page active">
+    <div class="welcome"><div><p class="eyebrow" id="todayLabel">YOUR DAILY OVERVIEW</p><h1>Hello 👋</h1><p class="muted">Keep track of your day, one small step at a time.</p></div><div class="date-pill" id="datePill"></div></div>
+    <div class="grid stats">
+      <article class="stat"><span>☕ Tea today</span><strong id="homeTea">0 cups</strong><small id="homeTeaTime">No entries yet</small></article>
+      <article class="stat"><span>💧 Water today</span><strong id="homeWater">0 ml</strong><small>Daily hydration log</small></article>
+      <article class="stat"><span>😴 Last sleep</span><strong id="homeSleep">Not logged</strong><small>Sleep record</small></article>
+      <article class="stat"><span>🚶 Distance</span><strong id="homeDistance">0 km</strong><small>While tracking is on</small></article>
+    </div>
+    <h2 class="section-title">Your tools</h2>
+    <div class="grid tool-grid">
+      <button class="tool-card" data-go="tea"><i>☕</i><b>Tea Tracker</b><small>Record cups and time</small></button>
+      <button class="tool-card" data-go="water"><i>💧</i><b>Water Tracker</b><small>Track water intake</small></button>
+      <button class="tool-card" data-go="sleep"><i>😴</i><b>Sleep Tracker</b><small>Bedtime and wake-up</small></button>
+      <button class="tool-card" data-go="map"><i>🗺️</i><b>Live Map</b><small>View your current position</small></button>
+      <button class="tool-card" data-go="nearby"><i>🔔</i><b>Nearby Alerts</b><small>Places around you</small></button>
+      <button class="tool-card" data-go="places"><i>📌</i><b>Saved Places</b><small>Save places and pins</small></button>
+      <button class="tool-card" data-go="friends"><i>👥</i><b>Friends Distance</b><small>Consent-based sharing</small></button>
+      <button class="tool-card" data-go="reports"><i>📊</i><b>Daily Reports</b><small>Review your day</small></button>
+    </div>
+    <section class="notice"><b>Privacy first</b><p>MySphere saves activity logs in this browser on this device. Location is requested only when you choose a location feature. Do not use this page as an emergency or safety tracking service.</p></section>
+  </section>
+
+  <section id="page-tea" class="page">
+    <div class="page-head"><div><p class="eyebrow">DAILY HABIT</p><h1>☕ Tea Tracker</h1><p class="muted">Record each cup and its time.</p></div></div>
+    <div class="panel"><div class="form-row"><label>Number of cups <input id="teaQty" type="number" min="1" max="20" value="1"></label><label>Time <input id="teaTime" type="time"></label></div><button class="primary" id="addTea">＋ Add tea</button><div class="summary-line"><b id="teaCount">0 cups today</b><button class="text-btn" id="clearTea">Clear tea history</button></div><div id="teaList" class="entry-list"></div></div>
+  </section>
+
+  <section id="page-water" class="page">
+    <div class="page-head"><div><p class="eyebrow">DAILY HABIT</p><h1>💧 Water Tracker</h1><p class="muted">Log the amount of water you drink.</p></div></div>
+    <div class="panel"><div class="form-row"><label>Amount <select id="waterQty"><option value="150">150 ml</option><option value="250" selected>250 ml</option><option value="500">500 ml</option><option value="750">750 ml</option><option value="1000">1 litre</option></select></label><label>Time <input id="waterTime" type="time"></label></div><button class="primary" id="addWater">＋ Add water</button><div class="summary-line"><b id="waterCount">0 ml today</b><button class="text-btn" id="clearWater">Clear water history</button></div><div id="waterList" class="entry-list"></div></div>
+  </section>
+
+  <section id="page-sleep" class="page">
+    <div class="page-head"><div><p class="eyebrow">REST & ROUTINE</p><h1>😴 Sleep Tracker</h1><p class="muted">Save your bedtime and wake-up time manually.</p></div></div>
+    <div class="panel"><div class="form-row"><label>Bedtime <input id="bedTime" type="datetime-local"></label><label>Wake-up <input id="wakeTime" type="datetime-local"></label></div><button class="primary" id="saveSleep">Save sleep record</button><div id="sleepList" class="entry-list"></div><button class="text-btn" id="clearSleep">Clear sleep history</button></div>
+  </section>
+
+  <section id="page-map" class="page">
+    <div class="page-head"><div><p class="eyebrow">LOCATION</p><h1>🗺️ Live Map</h1><p class="muted">Show your location only when you press Start.</p></div></div>
+    <div class="panel"><div class="button-row"><button class="primary" id="locateBtn">◎ Find my location</button><button class="secondary" id="trackBtn">▶ Start tracking</button><button class="secondary" id="stopTrackBtn">■ Stop</button></div><p id="locationStatus" class="status">Location is off.</p><div id="map"></div><div class="summary-line"><b id="coords">Coordinates not available</b><span id="distanceTotal">0 km tracked</span></div><p class="tiny muted">Location accuracy depends on your phone, browser and GPS settings. Tracking works only while this page remains open and permitted by your browser.</p></div>
+  </section>
+
+  <section id="page-nearby" class="page">
+    <div class="page-head"><div><p class="eyebrow">AROUND YOU</p><h1>🔔 Nearby Alerts</h1><p class="muted">Find nearby public places and play a beep when you approach them.</p></div></div>
+    <div class="panel"><div class="form-row"><label>Alert radius<select id="radius"><option value="100">100 metres</option><option value="200" selected>200 metres</option><option value="500">500 metres</option><option value="1000">1 kilometre</option></select></label><label>Place type<select id="placeType"><option value="all">All listed places</option><option value="restaurant">Restaurants</option><option value="hotel">Hotels</option><option value="bar">Bars</option><option value="temple">Temples</option><option value="hospital">Hospitals</option><option value="bank">Banks</option><option value="fuel">Petrol stations</option></select></label></div><div class="button-row"><button class="primary" id="findNearby">Find places near me</button><button class="secondary" id="soundTest">Test beep</button></div><p class="tiny muted">Nearby search uses OpenStreetMap public map data through its public Overpass service. Your approximate map search position is sent to that service when you request a search.</p><div id="nearbyList" class="entry-list"></div></div>
+  </section>
+
+  <section id="page-places" class="page">
+    <div class="page-head"><div><p class="eyebrow">YOUR PERSONAL MAP</p><h1>📌 My Saved Places</h1><p class="muted">Pin places you want to remember.</p></div></div>
+    <div class="panel"><div class="form-row"><label>Place name <input id="pinName" placeholder="e.g. Home, Office"></label><label>Radius alert<select id="pinRadius"><option value="100">100 m</option><option value="200" selected>200 m</option><option value="500">500 m</option><option value="1000">1 km</option></select></label></div><button class="primary" id="savePin">＋ Save my current location as a pin</button><div id="pinsList" class="entry-list"></div></div>
+  </section>
+
+  <section id="page-friends" class="page">
+    <div class="page-head"><div><p class="eyebrow">SHARE BY CHOICE</p><h1>👥 Friends Distance</h1><p class="muted">Location sharing must be voluntary and visible to the friend.</p></div></div>
+    <div class="panel"><div class="notice"><b>Important limitation</b><p>This free static website has no live server, so it cannot automatically show a friend's live location or distance. A friend can choose to share a one-time location link with you. Never track anyone without their clear permission.</p></div><button class="primary" id="shareMyLoc">Share my current location link</button><div class="form-row"><label>Friend's shared link <input id="friendLink" placeholder="Paste a location link shared by your friend"></label></div><button class="secondary" id="checkFriend">Calculate distance from me</button><p id="friendResult" class="status"></p></div>
+  </section>
+
+  <section id="page-travel" class="page">
+    <div class="page-head"><div><p class="eyebrow">JOURNEY</p><h1>🚗 Travel Tracker</h1><p class="muted">Distance measured during an active location session.</p></div></div>
+    <div class="panel"><div class="big-number" id="travelDistance">0.00 km</div><p class="muted">Total distance recorded on this device</p><button class="secondary" id="resetDistance">Reset travel distance</button><div id="travelSessions" class="entry-list"></div></div>
+  </section>
+
+  <section id="page-reports" class="page">
+    <div class="page-head"><div><p class="eyebrow">YOUR ACTIVITY</p><h1>📊 Daily Reports</h1><p class="muted">A simple summary of the records saved here.</p></div></div>
+    <div class="grid stats"><article class="stat"><span>☕ Tea</span><strong id="reportTea">0 cups</strong></article><article class="stat"><span>💧 Water</span><strong id="reportWater">0 ml</strong></article><article class="stat"><span>😴 Sleep</span><strong id="reportSleep">—</strong></article><article class="stat"><span>📍 Places pinned</span><strong id="reportPins">0</strong></article></div><div class="panel"><h3>Today’s activity</h3><div id="reportTimeline" class="entry-list"></div></div>
+  </section>
+
+  <section id="page-history" class="page">
+    <div class="page-head"><div><p class="eyebrow">YOUR RECORDS</p><h1>◷ History</h1><p class="muted">Review and clear saved records.</p></div></div>
+    <div class="panel"><div class="form-row"><label>Choose date <input id="historyDate" type="date"></label></div><div id="historyList" class="entry-list"></div><button class="danger" id="clearAll">Clear all MySphere data on this device</button></div>
+  </section>
+
+  <section id="page-settings" class="page">
+    <div class="page-head"><div><p class="eyebrow">CONTROL & PRIVACY</p><h1>⚙️ Settings</h1><p class="muted">Manage your preferences and data.</p></div></div>
+    <div class="panel settings-list"><div><b>Theme</b><span>Use the sun/moon button in the top bar.</span></div><div><b>Local storage</b><span>Activity entries and saved pins are stored in this browser on this device. Clearing browser data may remove them.</span></div><div><b>Location</b><span>GPS is requested only when you use a location feature. You can revoke permission in your browser or phone settings.</span></div><div><b>Ads</b><span>AdSense is not active until your site is approved and you add your own publisher and ad unit details.</span></div><div><b>Privacy policy</b><span>Before publishing with ads, add a complete privacy policy explaining cookies, advertising, location and data handling.</span></div><button class="danger" id="clearAllSettings">Delete all locally saved data</button></div>
+  </section>
+  <section class="ad-slot bottom-ad"><span>Advertisement</span><small>Ad space — only show ads after approval</small></section>
+  <footer>© <span id="year"></span> MySphere · Your World, Your Life, Your Tracker</footer>
+</main>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body></html>
